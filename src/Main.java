@@ -7,8 +7,7 @@ import java.util.Scanner;
 public class Main {
     private static final List<Veiculo> veiculos = new ArrayList<>();
     private static final List<Aluguel> alugueis = new ArrayList<>();
-    @SuppressWarnings("resource")
-    private static final Scanner scanner = new Scanner(System.in);
+    private static Scanner scanner;
 
     public static void inicializarDados() {
         veiculos.add(new Carro("ABC-1D23", "Volkswagen Fox Prime 1.6", 2022, 140.00, 32500.0, StatusVeiculo.DISPONIVEL, 4));
@@ -23,31 +22,34 @@ public class Main {
         inicializarDados();
         int opcao = -1;
 
-        while (opcao != 0) {
-            exibirMenu();
-            try {
-                opcao = scanner.nextInt();
-                scanner.nextLine(); 
+        try (Scanner input = new Scanner(System.in)) {
+            scanner = input;
 
-                switch (opcao) {
-                    case 1 -> associarVeiculoAluguel();
-                    case 2 -> exibirTodosVeiculos();
-                    case 3 -> exibirTodosAlugueis();
-                    case 4 -> exibirVeiculosDisponiveis();
-                    case 5 -> avaliarObjetosAvaliaveis();
-                    case 6 -> realizarInspecaoVeiculos();
-                    case 7 -> removerVeiculosEmManutencao();
-                    case 0 -> System.out.println("Encerrando o sistema...");
-                    default -> System.out.println("Opção inválida. Tente novamente.");
+            while (opcao != 0) {
+                exibirMenu();
+                try {
+                    opcao = scanner.nextInt();
+                    scanner.nextLine(); 
+
+                    switch (opcao) {
+                        case 1 -> associarVeiculoAluguel();
+                        case 2 -> exibirTodosVeiculos();
+                        case 3 -> exibirTodosAlugueis();
+                        case 4 -> exibirVeiculosDisponiveis();
+                        case 5 -> avaliarObjetosAvaliaveis();
+                        case 6 -> realizarInspecaoVeiculos();
+                        case 7 -> removerVeiculosEmManutencao();
+                        case 0 -> System.out.println("Encerrando o sistema...");
+                        default -> System.out.println("Opção inválida. Tente novamente.");
+                    }
+                } catch (InputMismatchException e) {
+                    System.out.println("Entrada inválida! Digite apenas números inteiros.");
+                    scanner.nextLine(); 
+                } catch (IllegalArgumentException | IllegalStateException e) {
+                    System.out.println("Operação não permitida: " + e.getMessage());
                 }
-            } catch (InputMismatchException e) {
-                System.out.println("Entrada inválida! Digite apenas números inteiros.");
-                scanner.nextLine(); 
-            } catch (IllegalArgumentException | IllegalStateException e) {
-                System.out.println("Operação não permitida: " + e.getMessage());
             }
         }
-        scanner.close();
     }
 
     private static void exibirMenu() {
