@@ -3,6 +3,7 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
 
+import java.util.ArrayList;
 import java.util.List;
 
 /**
@@ -15,13 +16,14 @@ public abstract class Aluguel {
     private int quantidadeDias;
     private double valorTotal;
     private StatusAluguel status;
-    private List<Veiculo> veiculos;
+    private final List<Veiculo> veiculos;
 
     public Aluguel(String nomeCliente, int quantidadeDias,StatusAluguel status) {
 
         this.nomeCliente = nomeCliente;
         this.quantidadeDias = quantidadeDias;
         this.status = status;
+        this.veiculos = new ArrayList<>();
     }
 
     public String getNomeCliente() {
@@ -45,11 +47,11 @@ public abstract class Aluguel {
     }
 
     public void calcularValorTotal() {
-        double valorTotal = 0;
+        double totalCalculado = 0;
         for(Veiculo v : veiculos){
-            valorTotal+= v.getValorDiaria() * quantidadeDias;
+            totalCalculado += v.getValorDiaria() * quantidadeDias;
         }
-        this.valorTotal = valorTotal;
+        this.valorTotal = totalCalculado;
     }
 
     public StatusAluguel getStatus() {
@@ -65,11 +67,18 @@ public abstract class Aluguel {
     }
 
     public String exibirVeiculos(){
-        String placas = "";
-        for(Veiculo v : veiculos){
-            placas+= v.getPlaca();
+        if (veiculos.isEmpty()) {
+            return "Nenhum veículo associado";
         }
-        return placas;
+
+        StringBuilder placas = new StringBuilder();
+        for (int i = 0; i < veiculos.size(); i++) {
+            placas.append(veiculos.get(i).getPlaca());
+            if (i < veiculos.size() - 1) {
+                placas.append(", ");
+            }
+        }
+        return placas.toString();
     }
 
     public abstract void exibirDetalhes();

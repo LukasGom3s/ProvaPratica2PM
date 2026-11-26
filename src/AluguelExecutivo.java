@@ -2,8 +2,8 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class AluguelExecutivo extends Aluguel implements Avaliavel {
-    private String nomeMotorista;
-    private List<Integer> avaliacoes = new ArrayList<>();
+    private final String nomeMotorista;
+    private final List<Integer> avaliacoes = new ArrayList<>();
 
     public AluguelExecutivo(String nomeCliente, int quantidadeDias, StatusAluguel status, String nomeMotorista) {
         super(nomeCliente,quantidadeDias,status);

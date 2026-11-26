@@ -1,12 +1,12 @@
 public class AluguelBasico extends Aluguel {
-    private static final int LimiteKM = 100;
+    private static final int LIMITE_KM = 100;
 
     public AluguelBasico(String nomeCliente, int quantidadeDias, StatusAluguel status) {
         super(nomeCliente,quantidadeDias,status);
     }
 
     public int getLimiteKmPorDia() {
-        return LimiteKM;
+        return LIMITE_KM;
     }
 
     @Override 

@@ -5,9 +5,10 @@ import java.util.List;
 import java.util.Scanner;
 
 public class Main {
-    private static List<Veiculo> veiculos = new ArrayList<>();
-    private static List<Aluguel> alugueis = new ArrayList<>();
-    private static Scanner scanner = new Scanner(System.in);
+    private static final List<Veiculo> veiculos = new ArrayList<>();
+    private static final List<Aluguel> alugueis = new ArrayList<>();
+    @SuppressWarnings("resource")
+    private static final Scanner scanner = new Scanner(System.in);
 
     public static void inicializarDados() {
         veiculos.add(new Carro("ABC-1D23", "Volkswagen Fox Prime 1.6", 2022, 140.00, 32500.0, StatusVeiculo.DISPONIVEL, 4));
@@ -29,32 +30,15 @@ public class Main {
                 scanner.nextLine(); 
 
                 switch (opcao) {
-                    case 1:
-                        associarVeiculoAluguel();
-                        break;
-                    case 2:
-                        exibirTodosVeiculos();
-                        break;
-                    case 3:
-                        exibirTodosAlugueis();
-                        break;
-                    case 4:
-                        exibirVeiculosDisponiveis();
-                        break;
-                    case 5:
-                        avaliarObjetosAvaliaveis();
-                        break;
-                    case 6:
-                        realizarInspecaoVeiculos();
-                        break;
-                    case 7:
-                        removerVeiculosEmManutencao();
-                        break;
-                    case 0:
-                        System.out.println("Encerrando o sistema...");
-                        break;
-                    default:
-                        System.out.println("Opção inválida. Tente novamente.");
+                    case 1 -> associarVeiculoAluguel();
+                    case 2 -> exibirTodosVeiculos();
+                    case 3 -> exibirTodosAlugueis();
+                    case 4 -> exibirVeiculosDisponiveis();
+                    case 5 -> avaliarObjetosAvaliaveis();
+                    case 6 -> realizarInspecaoVeiculos();
+                    case 7 -> removerVeiculosEmManutencao();
+                    case 0 -> System.out.println("Encerrando o sistema...");
+                    default -> System.out.println("Opção inválida. Tente novamente.");
                 }
             } catch (InputMismatchException e) {
                 System.out.println("Entrada inválida! Digite apenas números inteiros.");
@@ -85,6 +69,11 @@ public class Main {
         int idAluguel = scanner.nextInt();
         scanner.nextLine();
 
+        if (idAluguel < 0 || idAluguel >= alugueis.size()) {
+            System.out.println("Contrato de aluguel inválido.");
+            return;
+        }
+
         Aluguel aluguelSelecionado = alugueis.get(idAluguel);
 
         exibirVeiculosDisponiveis();
@@ -97,7 +86,7 @@ public class Main {
             return;
         }
 
-        aluguelSelecionado.addVeiculo(veiculoSelecionado);;
+        aluguelSelecionado.addVeiculo(veiculoSelecionado);
         System.out.println("Veículo " + veiculoSelecionado.getPlaca() + " associado com sucesso ao cliente: " + aluguelSelecionado.getNomeCliente() + "!");
     }
 
@@ -141,13 +130,13 @@ public class Main {
         List<Avaliavel> avaliaveis = new ArrayList<>();
 
         for (Veiculo v : veiculos) {
-            if (v instanceof Avaliavel) {
-                avaliaveis.add((Avaliavel) v);
+            if (v instanceof Avaliavel avaliavel) {
+                avaliaveis.add(avaliavel);
             }
         }
         for (Aluguel a : alugueis) {
-            if (a instanceof Avaliavel) {
-                avaliaveis.add((Avaliavel) a);
+            if (a instanceof Avaliavel avaliavel) {
+                avaliaveis.add(avaliavel);
             }
         }
 
@@ -179,8 +168,8 @@ public class Main {
         List<Inspecionavel> inspecionaveis = new ArrayList<>();
 
         for (Veiculo v : veiculos) {
-            if (v instanceof Inspecionavel) {
-                inspecionaveis.add((Inspecionavel) v);
+            if (v instanceof Inspecionavel inspecionavel) {
+                inspecionaveis.add(inspecionavel);
             }
         }
 

@@ -2,8 +2,8 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class Van extends Veiculo implements Avaliavel, Inspecionavel {
-    private int capacidade;
-    private List<Integer> avaliacoes = new ArrayList<>();
+    private final int capacidade;
+    private final List<Integer> avaliacoes = new ArrayList<>();
     private boolean inspecionada;
 
     public Van(String placa, String modelo, int anoFabricacao, double valorDiaria,
@@ -47,12 +47,7 @@ public class Van extends Veiculo implements Avaliavel, Inspecionavel {
     @Override 
     public void exibirDetalhes(){
          String descricaoinicial = String.format("%s %s %d - Diária: R$ %.2f - Km: %.1f - Status: %s",getPlaca(), getModelo(), getAnoFabricacao(), getValorDiaria(), getQuilometragem(), getStatus());
-         String inspecao = "";
-         if(inspecionada){
-            inspecao = "sim";
-         }else{
-            inspecao = "nao";
-         }
+            String inspecao = inspecionada ? "sim" : "nao";
         if(avaliacoes.isEmpty()){
             System.out.println("Van - " + descricaoinicial + "\n Capacidade: " + capacidade + " - " + "Avaliação: Sem avaliações" + "Inspecionada: " + inspecao);
         }
